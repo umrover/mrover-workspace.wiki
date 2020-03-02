@@ -1,5 +1,3 @@
-[Home](Home)
-
 #### Getting Started
 [Software Overview](Software-Overview)  
 
