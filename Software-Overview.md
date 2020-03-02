@@ -35,7 +35,7 @@ The `phoenix` sub-directory contains pre-compiled binaries of the Phoenix librar
 Ansible is an IT automation tool. On MRover, it is used to easily configure a system with the necessary dependencies, services and network configurations for rover applications. Each script is called a playbook, and the `ansible` directory contains a playbook and associated roles for each of the rover's computers. The instructions to run an ansible script can be found in the `ansible` sub-directory's README, and a more in-depth discussion can be found on the [development environment setup page](https://github.com/umrover/mrover-workspace/wiki/Development-Environment-Setup).
 
 ### 4. Jarvis <a name="jarvis"></a>
-Jarvis is MRover's custom build system. It features an easy-to-learn user interface and makes it simple to build applications and their dependencies, as well as execute them. Jarvis is invoked by executing the bash script `jarvis` in the root workspace directory. The bulk of Jarvis's code is found in `jarvis_files`. In-depth documentation on how to use Jarvis can be found [here](https://github.com/umrover/mrover-workspace/wiki/Jarvis-Build-System).
+Jarvis is MRover's custom build system. It features an easy-to-learn user interface and makes it simple to build applications and their dependencies, as well as execute them. Jarvis is invoked by executing the bash script `jarvis` in the root workspace directory. The bulk of Jarvis' code is found in `jarvis_files`. In-depth documentation on how to use Jarvis can be found [here](https://github.com/umrover/mrover-workspace/wiki/Jarvis-Build-System).
 
 Jarvis was written largely by Nathan Moos, Software Branch Lead until 2018.
 
