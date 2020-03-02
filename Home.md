@@ -4,7 +4,7 @@ Here you'll find documentation, tutorials, and links to external resources that 
 
 If you have any questions, feel free to reach out to a member of leadership:
 
-**Branch Lead**  
+**Software Branch Lead**  
 Justin Beemer (<jubeemer@umich.edu>)
 
 **Autonomous Navigation Subteam Lead**  
