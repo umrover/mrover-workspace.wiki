@@ -4,7 +4,7 @@
 [Development Environment Setup](Development-Environment-Setup)  
 
 #### Developing
-[`jarvis` Build System](jarvis-Build-System)  
+[Jarvis Build System](Jarvis-Build-System)  
 
 [Contribution Workflow](Contribution-Workflow)  
 
