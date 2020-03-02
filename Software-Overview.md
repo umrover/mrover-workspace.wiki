@@ -17,7 +17,7 @@ Here you can find a general overview of the rover's software architecture and a 
 ### 1. Introduction
 All custom software for the rover is contained in the `mrover-workspace` tree. Programs are organized into functional clusters, with each cluster having its own subdirectory (e.g., programs that run on the Jetson can be found in `onboard` and those running on the base station in `base_station`). Individual programs are contained in sub-directories within their functional cluster (e.g., the program controlling the drive motors is in `onboard/odrive_bridge` and the autonomous path planning program is in `onboard/nav`). 
 
-Programs are built and executed using MRover's custom build system `jarvis`, for which documentation can be found [here](#jarvis-Build-System). The majority of the software is written in Python, C++, and JavaScript.
+Programs are built and executed using MRover's custom build system `jarvis`, for which documentation can be found [here](https://github.com/umrover/mrover-workspace/wiki/Jarvis-Build-System). The majority of the software is written in Python, C++, and JavaScript.
 
 ### 2. 3rd Party Software <a name="tp"></a>
 Some of the software relies on third party applications. For the sake of simplicity, we include copies of their GitHub repositories in our own under the `3rdparty` subdirectory. This allows us to build and use these dependencies with minimal additional effort in the development environment setup.
@@ -35,7 +35,7 @@ The `phoenix` sub-directory contains pre-compiled binaries of the Phoenix librar
 Ansible is an IT automation tool. On MRover, it is used to easily configure a system with the necessary dependencies, services and network configurations for rover applications. Each script is called a playbook, and the `ansible` directory contains a playbook and associated roles for each of the rover's computers. The instructions to run an ansible script can be found in the `ansible` sub-directory's README, and a more in-depth discussion can be found on the [development environment setup page](#Development-Environment-Setup).
 
 ### 4. Jarvis <a name="jarvis"></a>
-Jarvis is MRover's custom build system. It features an easy-to-learn user interface and makes it simple to build applications and their dependencies, as well as execute them. Jarvis is invoked by executing the bash script `jarvis` in the root workspace directory. The bulk of Jarvis's code is found in `jarvis_files`. In-depth documentation on how to use Jarvis can be found [here](#Jarvis-Build-System).
+Jarvis is MRover's custom build system. It features an easy-to-learn user interface and makes it simple to build applications and their dependencies, as well as execute them. Jarvis is invoked by executing the bash script `jarvis` in the root workspace directory. The bulk of Jarvis's code is found in `jarvis_files`. In-depth documentation on how to use Jarvis can be found [here](https://github.com/umrover/mrover-workspace/wiki/Jarvis-Build-System).
 
 Jarvis was written largely by Nathan Moos, Software Branch Lead until 2018.
 
