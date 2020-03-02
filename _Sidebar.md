@@ -8,5 +8,5 @@
 
 [Contribution Workflow](Contribution-Workflow)  
 
-#### Navigating the Rover
+#### Using the Rover
 [Useful Commands](Useful-Commands)  
