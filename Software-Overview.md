@@ -1,4 +1,4 @@
-Here you can find a general overview of the rover's software architecture and a brief explanation of each program's role in the system. For more in-depth documentation of each program, check out the README in its subdirectory.
+Here you can find a general overview of the rover's software architecture and a brief explanation of the role of some important applications in the system. For more in-depth documentation of each program, check out the README in its subdirectory.
 
 ### Table of Contents
 1. [Introduction](#intro)
