@@ -37,7 +37,7 @@ Ansible is an IT automation tool. On MRover, it is used to easily configure a sy
 ### 4. Jarvis <a name="jarvis"></a>
 Jarvis is MRover's custom build system. It features an easy-to-learn user interface and makes it simple to build applications and their dependencies, as well as execute them. Jarvis is invoked by executing the bash script `jarvis` in the root workspace directory. The bulk of Jarvis' code is found in `jarvis_files`. In-depth documentation on how to use Jarvis can be found [here](https://github.com/umrover/mrover-workspace/wiki/Jarvis-Build-System).
 
-Jarvis was written largely by Nathan Moos, Software Branch Lead until 2018.
+Jarvis was written largely by Nathan Moos, Software Branch lead until 2018.
 
 ### 5. LCM Utilities <a name="lcm_util"></a>
 The repository contains some utilities to extend the functionality of LCM to meet the needs of MRover. Most notably, LCM does not natively support JavaScript. The LCM Bridge client and server enable JavaScript applications such as the Base Station GUI to communicate with other applications. Their source code can be found in the `lcm_bridge` sub-directory.
