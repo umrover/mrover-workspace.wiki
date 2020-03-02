@@ -7,14 +7,15 @@ If you have any questions, feel free to reach out to a member of leadership:
 **Software Branch Lead**  
 Justin Beemer (<jubeemer@umich.edu>)
 
-**Autonomous Navigation Subteam Lead**  
+**Subteam Leads**  
+_Autonomous Navigation_  
 Ana Warner (<aswarner@umich.edu>)
 
-**Computer Vision Subteam Lead**  
+_Computer Vision_  
 Caleb Harris (<calebhar@umich.edu>)
 
-**Hardware Interface Subteam Lead**  
+_Hardware Interface_  
 Raymond Liu (<raytitan@umich.edu>)
 
-**Teleoperations Subteam Lead**  
+_Teleoperations_  
 Philip Rabideau (<prabid@umich.edu>)
