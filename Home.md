@@ -5,16 +5,16 @@ Here you'll find documentation, tutorials, and links to external resources that 
 If you have any questions, feel free to reach out to a member of leadership:
 
 **Branch Lead**  
-Justin Beemer <jubeemer@umich.edu>
+Justin Beemer (<jubeemer@umich.edu>)
 
 **Autonomous Navigation Subteam Lead**  
-Ana Warner <aswarner@umich.edu>
+Ana Warner (<aswarner@umich.edu>)
 
 **Computer Vision Subteam Lead**  
-Caleb Harris <calebhar@umich.edu>
+Caleb Harris (<calebhar@umich.edu>)
 
 **Hardware Interface Subteam Lead**  
-Raymond Liu <raytitan@umich.edu>
+Raymond Liu (<raytitan@umich.edu>)
 
 **Teleoperations Subteam Lead**  
-Philip Rabideau <prabid@umich.edu>
+Philip Rabideau (<prabid@umich.edu>)
