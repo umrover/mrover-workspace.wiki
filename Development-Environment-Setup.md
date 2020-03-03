@@ -9,7 +9,7 @@ This is a tutorial to set up your development environment for MRover. **Only Ubu
 1.5. [Clone Repository](#clonerepo)  
 1.6. [Create Virtual Machine](#createvm)  
 1.7. [Close Virtual Machine](#closevm)  
-2. [Configuring an Ubuntu 18.04 System](#nativesetup)  
+2. [Configuring an Ubuntu 18.04-based System](#nativesetup)  
 2.1. [Install Ansible](#installansible)  
 2.2. [Run the Ansible Playbook](#runplaybook)
 
@@ -92,7 +92,7 @@ $ vagrant halt
 ```
 This will stop the virtual machine from running in the background on your computer and consuming resources when you are not using it.
 
-### 2. Configuring an Ubuntu 18.04 System <a name="nativesetup"></a>
+### 2. Configuring an Ubuntu 18.04-based System <a name="nativesetup"></a>
 If you don't want to use the Vagrant box, you can configure an Ubuntu 18.04-based system using the [Ansible](https://www.ansible.com/) configurations provided in the repository. Ansible is an IT automation tool that makes configuring a system with the required dependencies, services, and network configurations easy.
 
 This guide will help you to configure your own Ubuntu 18.04-based system. This could either be a virtual machine hosted by VirtualBox, or a personal computer with an Ubuntu install. If you want to set up a virtual machine or dual-boot your machine, there are plenty of resources available online.
