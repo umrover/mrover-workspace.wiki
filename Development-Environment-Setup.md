@@ -42,7 +42,7 @@ A virtual machine is simply a program that emulates an entirely independent comp
   * **Note:** For line ending conversions, choose **"Checkout as-is, commit Unix-style line endings"**. This is important! Windows, Mac, and Unix use different ASCII characters to indicate a line ending. By selecting this option, when you develop on your own machine and add it to version control with git, the line endings will be converted to Unix-style line endings. **If you do not do this, you will have problems when you try to use MRover's build system on Linux**.
 
 #### 1.4. Fork Repository <a name="forkrepo"></a>
-When contributing software, changes should not be added to the `master` branch until they have been tested and reviewed by a member of leadership. However, you'll still want to track your changes on a remote branch so they are not just stored locally. To keep the main `mrover-workspace` repository organized, members are encouraged to create and develop changes on a fork. A fork is like a copy of a repository owned by your GitHub account. When you clone the forked repository, it is referred to by git as `origin`. You can create branches, make commits, and do whatever you want to the `origin` remote without affecting the original repository (called `upstream` by git). Once your changes are have been finished and tested, they can be added to `upstream` via a pull request. (If you aren't familiar with git and none of that made sense to you, don't worry! Check out the Contribution Workflow page).
+When contributing software, changes should not be added to the `master` branch until they have been tested and reviewed by a member of leadership. However, you'll still want to track your changes on a remote branch so they are not just stored locally. To keep the main `mrover-workspace` repository organized, members are encouraged to create and develop changes on a fork. A fork is like a copy of a repository owned by your GitHub account. When you clone the forked repository, it is referred to by git as `origin`. You can create branches, make commits, and do whatever you want to the `origin` remote without affecting the original repository (called `upstream` by git). Once your changes are have been finished and tested, they can be added to `upstream` via a pull request. (If you aren't familiar with git and none of that made sense to you, don't worry! Check out the [Contribution Workflow](https://github.com/umrover/mrover-workspace/wiki/Contribution-Workflow) page).
 
 * If you haven't done so, create a GitHub account
 * Go to <https://github.com/umrover/mrover-workspace>
@@ -77,6 +77,7 @@ $ vagrant up
 ```sh
 $ vagrant ssh
 ```
+The contents of the `mrover-workspace` directory are automatically transferred to the virtual machine via `rsync`. **This means that, while you are conceptually on a different computer after running** `vagrant ssh`, **the changes made on your local machine will be present on the virtual machine.** This allows you to edit and develop code on your local machine in a text editor of your choice, rather than messing around with a command line editor like `vim` in the virtual machine. Changes made locally can then be built/executed/tested in the virtual machine.
 
 #### 1.7. Close Virtual Machine <a name="closevm"></a>
 To exit the virtual machine, run
