@@ -34,7 +34,7 @@ By default, this installs all third-party dependencies contained in the `3rdpart
 * `requirements.txt` contains general pip dependencies for the repository
 * `onboard_requirements.txt` contains pip dependencies required only by certain `onboard` programs.
 
-Some dependencies are large, and you may want to omit those that you do not require when using Jarvis. For example, some of the pip dependencies required by `onboard` programs are too large to be installed on a BeagleBone Black. Jarvis allows the user to create an `mrover.site` file in the user's home directory (`~/`) to configure which dependencies should be installed on the current platform. The following example `mrover.site` file can be found in `mrover-workspace/ansible/roles/beaglebones/files/` and is used to configure which dependencies should be installed when building programs on BeagleBone Blacks:
+Some dependencies are large, and you may want to omit those that you do not require when using Jarvis. For example, some of the pip dependencies required by `onboard` programs are too large to be installed on a BeagleBone Black. Jarvis allows the user to create an `mrover.site` file in the user's home directory (`~/`) to configure which dependencies should be installed on the current platform. The following example `mrover.site` is used to configure which dependencies should be installed when building programs on BeagleBone Blacks:
 ```
 [third_party]
 rapidjson=False
