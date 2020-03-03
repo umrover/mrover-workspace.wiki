@@ -17,7 +17,7 @@ Here you can find a general overview of the rover's software architecture and a 
 ### 1. Introduction <a name="intro"></a>
 All custom software for the rover is contained in the `mrover-workspace` tree. Programs are organized into functional clusters, with each cluster having its own sub-directory (e.g., programs that run on the Jetson can be found in `onboard` and those running on the base station in `base_station`). Individual programs are contained in sub-directories within their functional cluster (e.g., the program controlling the drive motors is in `onboard/odrive_bridge` and the autonomous path planning program is in `onboard/nav`). 
 
-Programs are built and executed using MRover's custom build system `jarvis`, for which documentation can be found [here](https://github.com/umrover/mrover-workspace/wiki/Jarvis-Build-System). The majority of the software is written in Python, C++, and JavaScript.
+Programs are built and executed using MRover's custom build system Jarvis, for which documentation can be found [here](https://github.com/umrover/mrover-workspace/wiki/Jarvis-Build-System). The majority of the software is written in Python, C++, and JavaScript.
 
 ### 2. 3rd Party Software <a name="tp"></a>
 Some of the software relies on third party applications. For the sake of simplicity, we include copies of their GitHub repositories in our own under the `3rdparty` sub-directory. This allows us to build and use these dependencies with minimal additional effort in the development environment setup.
