@@ -9,7 +9,9 @@ This is a tutorial to set up your development environment for MRover. **Only Ubu
 1.5. [Clone Repository](#clonerepo)  
 1.6. [Create Virtual Machine](#createvm)  
 1.7. [Close Virtual Machine](#closevm)  
-2. [Configuring an Ubuntu 18.04 System](#nativesetup)
+2. [Configuring an Ubuntu 18.04 System](#nativesetup)  
+2.1. [Install Ansible](#installansible)  
+2.2. [Run the Ansible Playbook](#runplaybook)
 
 ### 1. Setting up the Vagrant box <a name="vagrantsetup"></a>
 [Vagrant](https://www.vagrantup.com/) is a tool that makes building and maintaining virtual software development environments easy. Using the `Vagrantfile` in the workspace root directory, it creates an easy-to-use virtual machine with the configurations required to develop software for MRover. 
@@ -63,7 +65,7 @@ replacing `<username>` with your GitHub username. This will create a directory c
 Alternatively, you can [configure an SSH Key](https://help.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account) for your account and clone your fork with ssh.
 
 #### 1.6. Create Virtual Machine <a name="createvm"></a>
-Now, the virtual machine must be booted for the first time and provisioned, which means an ansible script will be run to configure the environment with the appropriate dependencies.
+Now, the virtual machine must be booted for the first time and provisioned, which means an Ansible playbook will be run to configure the environment with the appropriate dependencies.
 
 * Enter the workspace directory:
 ```sh
@@ -91,3 +93,27 @@ $ vagrant halt
 This will stop the virtual machine from running in the background on your computer and consuming resources when you are not using it.
 
 ### 2. Configuring an Ubuntu 18.04 System <a name="nativesetup"></a>
+If you don't want to use the Vagrant box, you can configure an Ubuntu 18.04-based system using the [Ansible](https://www.ansible.com/) configurations provided in the repository. Ansible is an IT automation tool that makes configuring a system with the required dependencies, services, and network configurations easy.
+
+This guide will help you to configure your own Ubuntu 18.04-based system. This could either be a virtual machine hosted by VirtualBox, or a personal computer with an Ubuntu install. If you want to set up a virtual machine or dual-boot your machine, there are plenty of resources available online.
+
+This guide assumes you have already
+* [Created a fork](#forkrepo)
+* [Cloned the repository](#clonerepo)
+
+#### 2.1. Install Ansible <a name="installansible"></a>
+Install Ansible from the terminal with the `apt` package manager:
+```sh
+$ sudo apt-add-repository ppa:ansible/ansible  # add the ansible repository to apt
+$ sudo apt-get update                          # download additional packages
+$ sudo apt-get upgrade -y                      # upgrade currently installed packages
+$ sudo apt-get install ansible -y              # install ansible
+```
+
+#### 2.2. Run the Ansible Playbook <a name="runplaybook"></a>
+To configure the required dependencies to develop, build and run MRover software, the `devbox.yml` playbook is provided. To run it, enter the `ansible` subdirectory of `mrover-workspace` and run the playbook like so:
+```sh
+$ cd ansible
+$ ansible-playbook -K -i "localhost," -c local devbox.yml
+```
+This will take awhile as `apt` installs all the required packages. Once the playbook finishes successfully, your machine is ready to develop.
