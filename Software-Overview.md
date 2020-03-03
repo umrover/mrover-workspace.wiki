@@ -23,7 +23,7 @@ Programs are built and executed using MRover's custom build system Jarvis, for w
 Some of the software relies on third party applications. For the sake of simplicity, we include copies of their GitHub repositories in our own under the `3rdparty` sub-directory. This allows us to build and use these dependencies with minimal additional effort in the development environment setup.
 
 #### 2.1 LCM
-LCM (Lightweight Communications and Marshalling) is the primary means by which separate programs communicate with each other on the rover network. It usesa simple publisher/subscriber message passing model. A more in-depth explanation of how to use LCM for rover applications can be found [here](https://github.com/umrover/mrover-workspace/wiki/Using-LCM).
+LCM (Lightweight Communications and Marshalling) is the primary means by which separate programs communicate with each other on the rover network. It uses a simple publisher/subscriber message passing model. A more in-depth explanation of how to use LCM for rover applications can be found [here](https://github.com/umrover/mrover-workspace/wiki/Using-LCM).
 
 #### 2.2 RapidJSON
 RapidJSON is a fast JSON parser/generator for C++.
