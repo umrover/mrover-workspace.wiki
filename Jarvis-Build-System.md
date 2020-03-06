@@ -99,6 +99,8 @@ $ jarvis build onboard/hello_world
 ```
 Jarvis will print the build output to the terminal. When building a Python program, Jarvis will lint the program for syntax and style. It is a fairly strict linter, used to enforce good style in MRover's Python code.
 
+**Note:** For C++ programs, Jarvis wraps the [Meson Build system](https://mesonbuild.com/). Thus, to build C++ programs, you'll have to create the additional files required by Meson to build your application (notably, a `meson.build` file). There are plenty of docs for Meson available online, so discussion of the syntax for those files is omitted here.
+
 ### 5. Running an Application <a name="exec"></a>
 To execute an application, run `jarvis exec` and provide the path to the application's sub-directory:
 ```sh
