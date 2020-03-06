@@ -6,7 +6,7 @@
 #### Developing
 [Jarvis Build System](Jarvis-Build-System)  
 
-[Using LCM](Using-LCM)
+[LCM](LCM)
 
 [Contribution Workflow](Contribution-Workflow)  
 
