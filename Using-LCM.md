@@ -1,4 +1,4 @@
-Lightweight Communications and Marshalling (LCM) is a library that provides functions for simple message passing between processes on a network. It uses a simple publisher/subscriber message passing model. 
+Lightweight Communications and Marshalling (LCM) provides functions for simple message passing between processes on a network. It uses a simple publisher/subscriber message passing model. 
 
 This guide will provide a walkthrough for creating an LCM message, publishing/subscribing to a channel, and passing a message between two Python programs. We'll create one program that reads input from the terminal and publishes it over LCM, and another program that subscribes to the same channel and prints out the value from the message in its own terminal.
 
