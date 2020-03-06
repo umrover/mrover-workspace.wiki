@@ -1,10 +1,9 @@
-Lightweight Communications and Marshalling (LCM) provides functions for simple message passing between processes on a network. It uses a simple publisher/subscriber message passing model. 
+Lightweight Communications and Marshalling (LCM) provides functions for simple message passing between processes. It uses a simple publisher/subscriber message passing model. On the rover, it is used to facilitate communication between applications running on computers connected by a shared Ethernet network. Using LCM, messages can be passed from `base_station/gui` running on the base station to `onboard/teleop` (running on the Jetson), as well as from `onboard/teleop` to `onboard/odrive_bridge` (both running on the Jetson).
 
-This guide will provide a walkthrough for creating an LCM message, publishing/subscribing to a channel, and passing a message between two Python programs. We'll create one program that reads input from the terminal and publishes it over LCM, and another program that subscribes to the same channel and prints out the value from the message in its own terminal.
+This guide will provide a walkthrough for creating an LCM message type, publishing/subscribing to a channel, and passing a message between two Python programs. We'll create one program that reads input from the terminal and publishes it over LCM, and another program that subscribes to the same channel and prints out the value from the message in its own terminal.
 
 Assumptions:
 * You have completed the [Development Environment Setup](https://github.com/umrover/mrover-workspace/wiki/Development-Environment-Setup)
-* You have bootstrapped [Jarivs](https://github.com/umrover/mrover-workspace/wiki/Jarvis-Build-System)
 
 For more examples, tutorials, and documentation on LCM, check out [the website](https://lcm-proj.github.io/).
 
@@ -16,7 +15,7 @@ For more examples, tutorials, and documentation on LCM, check out [the website](
 5. [Going Further](#tips)
 
 ### 1. Define a Message Type <a name="define"></a>
-We'll first create a type definition for our message. Message definitions are language independent, and can be used by both C++ and Python rover applications (as well as programs written in any language supported by LCM). The syntax for type definition is similar to C.
+We'll first create a type definition for our message. Message definitions are language independent, and thus can be used by rover applications of any language. The syntax for type definition is similar to C.
 
 The following primitives are supported in LCM messages. Note that there are no unsigned integer types.
 | type | Description |
@@ -43,7 +42,7 @@ struct example_t {
     int8_t val;
 }
 ```
-To use the `example_t` message type, we'll need to generate a language-specific binding for the type. Jarvis handles this- simply rebuild the `rover_msgs` sub-directory.
+To use the `example_t` message type, we'll need to generate language-specific bindings for the type. Jarvis handles creating bindings for both C++ and Python - simply rebuild the `rover_msgs` sub-directory.
 ```sh
 $ jarvis build rover_msgs/
 ```
@@ -51,7 +50,7 @@ $ jarvis build rover_msgs/
 ### 2. Initialize LCM <a name="init"></a>
 To use LCM in a rover application, you'll need to import it. We'll now create our first program, which we'll call `pub`.
 ```sh
-$ mkdir lcm_example/pub
+$ mkdir -p lcm_example/pub
 $ mkdir lcm_example/pub/src
 $ touch lcm_example/pub/src/__main__.py
 $ touch lcm_example/pub/project.ini
@@ -119,7 +118,7 @@ def main():
 if __name__ == "__main__":
     main()
 ```
-Note the `encode()` function. This function is automatically provided for each compiled LCM type definition, and must be called on the message object to publish it.
+Note the `encode()` function. This function is provided by LCM for each type definition.
 
 ### 4. Subscribing and Receiving Messages <a name="sub"></a>
 Finally, we'll create a second program called `sub` that will subscribe to the `/lcm_test` channel and print out the value contained in the received message. The creation of the program directory structure and `project.ini` is omitted here; it is the same as `pub` above. Here is the `__main__.py` for `sub`:
@@ -147,12 +146,17 @@ if __name__ == "__main__":
 ```
 Some things to note:
 * The `subscribe()` function accepts a channel name and callback function. The callback will be run each time a message is received.
-* The `decode()` function is another provided function for each message type definition. Passing a received message to the appropriate `decode()` function will produce a struct like the type definition whose members can be accessed.
+* The `decode()` function is another provided function for each message type. Pass the received message to the appropriate `decode()` function to produce a message struct whose members can be accessed.
 * The `handle()` function is called repeatedly, which waits for a message to arrive and calls the appropriate callback.
 
 To test the program, build and execute it with Jarvis. In a separate terminal, run our `pub` program. Now, when you provide an integer to `pub` as input, you should see it printed out by `sub` in the other terminal.
 
 ### 5. Going Further <a name="tips"></a>
+#### Other Languages
 This guide focused on using LCM with Python. For C++, there is little conceptual difference. You can take a look at the syntax for using LCM in C++ [here](https://lcm-proj.github.io/tut_cpp.html) or take a look at a C++ rover application (e.g., `onboard/nav`, `onboard/cv`). For JavaScript, you'll need to utilize `lcm_bridge/client` and `lcm_bridge/server` as LCM does not natively support JavaScript. See `base_station/gui` for examples.
 
-Often, you'll want to periodically send and receive LCM messages simultaneously in the same program. To do so, you'll probably want multiple "concurrent" `while(1) {}` loops. The `run_coroutines()` function in `rover_common/aiohelper.py` provides this functionality using the `asyncio` Python module (this isn't truly concurrent programming, but rather asynchronous. An in-depth discussion of `asyncio` would be too much for this wiki page, but there are plenty of examples of how to use `run_coroutines()` throughout the repository - `onboard/teleop` is one example). **If you use this functionality in your rover application, you'll need to use the** `AsyncLCM` **class provided in** `rover_common/aiolcm.py`. Rather than implementing a `while` loop that calls `lcm.handle()` repeatedly, pass AsyncLCM.loop() to your `run_coroutines()` function call.
+#### Asynchronous Coroutines
+Often, you'll want to periodically send and receive LCM messages simultaneously in the same program. To do so, you'll probably want multiple "concurrent" `while(1) {}` loops. The `run_coroutines()` function in `rover_common/aiohelper.py` provides this functionality using the `asyncio` Python module (this isn't truly concurrent programming, but rather asynchronous. An in-depth discussion of `asyncio` would be too much for this wiki page, but there are plenty of examples of how to use `run_coroutines()` throughout the repository - `onboard/teleop` is one example). **If you use this functionality in your rover application, you'll need to use the** `AsyncLCM` **class provided in** `rover_common/aiolcm.py`. Rather than implementing a `while` loop that calls `lcm.handle()` repeatedly, pass `AsyncLCM.loop()` to your `run_coroutines()` function call.
+
+#### Additional Features
+LCM contains many features not discussed here. This guide is intended to provide you with the basic framework for using LCM in rover applications. If you want to explore LCM's other capabilities, check out [the website](https://lcm-proj.github.io/).
