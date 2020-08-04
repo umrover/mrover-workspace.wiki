@@ -14,19 +14,21 @@ Assumptions
 
 ### 1. Create a New Branch <a name="create"></a>
 Before making any code changes, you need to create a branch to work on. If you don't already have your local master branch checked out (you can check this with ```git status```), do so with
-```git checkout master```.
+```git checkout <team>-master```, where <team> is replaced by whatever subteam you are on.
 If you have not done so, add the main repository as a remote with the name `upstream`:
 ```sh
 $ git remote add upstream https://github.com/umrover/mrover-workspace.git`
 ```
 To update your current master branch, pull from `upstream`. To maintain a linear change history, MRover uses rebasing instead of merging to combine two branches. So, always use the `--rebase` option when pulling:
 ```sh
-$ git pull --rebase upstream master
+$ git pull --rebase upstream <team>-master
 ```
+where <team> is replaced by whatever software subteam you are on.
+
 Note that this is equivalent to a fetch and rebase, and you could use these two commands instead:
 ```sh
-$ git fetch upstream master
-$ git rebase upstream/master
+$ git fetch upstream <team>-master
+$ git rebase upstream/<team>-master
 ```
 Then use ```git checkout -b <new branch name>``` to create the new branch. To bring this branch to your online fork of mrover-workspace, use ```git push -u origin <new branch name>``` This will allow you to push changes from this local new branch to your online fork, where eventually pull requests can be made.
 
@@ -40,23 +42,23 @@ $ git commit -m "<commit message>"
 Preface your commit message with a tag that indicates the portion of the repository that this commit is relevant to. For example, if you are going to commit changes to the Ansible configurations, your commit message should begin with the tag `"[ansible] ..."`. If you're committing changes to the mobility code, you might use the tag `"[odrive] ..."`.
 
 ### 3. Update Your Branch <a name="update"></a>
-While you were developing, its likely that changes were merged from other developers into `upstream`. Thus, the history of your local branch and `upstream/master` may have diverged. Before pushing your changes to your fork, you should update your local branch's history to match that of `upstream/master`.
+While you were developing, its likely that changes were merged from other developers into `upstream`. Thus, the history of your local branch and `upstream/<team>-master` may have diverged. Before pushing your changes to your fork, you should update your local branch's history to match that of `upstream/<team>-master`.
 
 Updating your local branch uses the same commands as before:
 ```sh
-$ git pull --rebase upstream master
+$ git pull --rebase upstream <team>-master
 ```
 or
 ```sh
-$ git fetch upstream master
-$ git rebase upstream/master
+$ git fetch upstream <team>-master
+$ git rebase upstream/<team>-master
 ```
-If you have modified files that were modified in `upstream/master` since the histories diverged, you may encounter conflicts during the rebase. If so, open those files, resolve the conflicts in a text editor, then add them and continue the rebase:
+If you have modified files that were modified in `upstream/<team>-master` since the histories diverged, you may encounter conflicts during the rebase. If so, open those files, resolve the conflicts in a text editor, then add them and continue the rebase:
 ```sh
 $ git add <file with resolved conflict>
 $ git rebase --continue
 ```
-After completing the rebase, your local branch's history should match that of `upstream/master`, with your local changes on top as the most recent commits. You can check your branch's history with `git log`.
+After completing the rebase, your local branch's history should match that of `upstream/<team>-master`, with your local changes on top as the most recent commits. You can check your branch's history with `git log`.
 
 ### 4. Squash Commits <a name="squash"></a>
 Often while developing, you will naturally break implementation of a single feature into multiple commits across working sessions. Additionally, you may make numerous "garbage commits" for things like small changes, syntax fixes, and comments. You'll likely end up with a history of numerous commits that, taken together, constitute a single feature addition or bug fix. We don't want all those auxiliary commits to clutter the repository's history, so we can use an interactive rebase to squash them into a single, concise commit.
@@ -82,7 +84,7 @@ $ git push -f <remote> <branch>
 To request that your changes be merged into the main repository, you'll need to open a pull request. To do so, follow these steps:
 * Go to the "Pull Requests" page on your fork on GitHub
 * Click "New Pull Request"
-* Select the branch on your fork that you want to merge into `umrover/master`
+* Select the branch on your fork that you want to merge into `umrover/<team>-master`
 * Click "Create Pull Request"
 * Give your pull request a title and description
 * Click "Create Pull Request" again
@@ -90,7 +92,7 @@ To request that your changes be merged into the main repository, you'll need to 
 Your pull request will then be run through Travis Continuous Integration to ensure that everything in the repository still builds after your changes. After an experienced member of the software branch reviews your pull request and your changes are approved, a member of leadership will merge them. Congratulations! You've successfully contributed code to MRover's repository.
 
 ### 6. Tips for Success <a name="tips"></a>
-There are many common pitfalls that can make getting your changes merged into `umrover/master` a nightmare. To avoid them, **please** read and follow these tips:
+There are many common pitfalls that can make getting your changes merged into `umrover/<team>-master` a nightmare. To avoid them, **please** read and follow these tips:
 
 * **Keep your branches up-to-date!** The branches on your fork and in your local repository will not automatically update to reflect the state of `upstream/master`. Be sure to regularly follow the steps in [Update Your Branch](#update) and push to your fork's remote branches to ensure you are developing on top of up-to-date code! There's nothing more frustrating than spending all year developing a large new program and then having issues getting it merged because your branch is 100 commits behind `upstream/master`.
 * **If you're unsure of what you're doing, ask your subteam lead or the branch lead!** People on leadership generally have a lot of experience working with git and following the procedures to contribute software. If you need help going through the process a few times before you're comfortable doing it on your own, don't be afraid to ask for help!
