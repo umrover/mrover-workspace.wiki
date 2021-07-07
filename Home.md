@@ -5,17 +5,26 @@ Here you'll find documentation, tutorials, and links to external resources that 
 If you have any questions, feel free to reach out to a member of leadership:
 
 **Software Branch Lead**  
-Justin Beemer (<jubeemer@umich.edu>)
+Carmen Giger (<cgiger@umich.edu>)
 
-**Subteam Leads**  
-_Autonomous Navigation_  
-Ana Warner (<aswarner@umich.edu>)
 
-_Computer Vision_  
-Caleb Harris (<calebhar@umich.edu>)
+**Embedded Software Subteam Lead**  \
+Nathan Richards (<nricha@umich.edu>)
 
-_Hardware Interface_  
-Raymond Liu (<raytitan@umich.edu>)
+**Teleoperations Subteam Lead**   
+Cameron Tressler (<catress@umich.edu>)
 
-_Teleoperations_  
-Philip Rabideau (<prabid@umich.edu>)
+**Autonomy Sub-Branch Lead** \
+Matt Martin (<mgmii@umich.edu>)
+
+**Localization Subteam Lead** \
+Suchir Gupta (<suchirg@umich.edu>)
+
+**Navigation Subteam Lead**  
+Zachary Goldston (<zwgold@umich.edu>)
+
+**Perception Subteam Lead**   
+Ashwin Gupta (<ashmg@umich.edu>)
+
+**Simulator Subteam Lead** \
+Daniel Jiang (<danieldj@umich.edu>)
