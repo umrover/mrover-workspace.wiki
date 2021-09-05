@@ -6,7 +6,7 @@ Here you can find a general overview of the rover's software architecture and a 
 3. [Ansible Playbooks](#ansible)
 4. [Jarvis](#jarvis)
 5. [LCM Utilities](#lcm_util)
-6. [Onboard](#onboard)
+6. [Jetson](#jetson)
 7. [Base Station](#base)
 8. [Beaglebones](#bb)
 9. [Raspberry Pi Zeroes](#pi)
@@ -46,8 +46,8 @@ Additionally, some command-line utilities for LCM that are useful for debugging 
 
 Finally, all message structs used by rover programs are found in the `rover_msgs` sub-directory.
 
-### 6. Onboard <a name="onboard"></a>
-The rover's central onboard computer is an Nvidia Jetson TX2. The `onboard` sub-directory contains the applications which are run on this computer. Some notable applications include `nav` (autonomous path planning), `cv` (computer vision), `odrive_bridge` (mobility motor control), `nucleo_bridge` (general motor control), and `teleop` (rover heartbeat and translation of user commands).
+### 6. Jetson <a name="jetson"></a>
+The rover's central onboard computer is an Nvidia Jetson TX2. The `jetson` sub-directory contains the applications which are run on this computer. Some notable applications include `nav` (autonomous path planning), `cv` (computer vision), `odrive_bridge` (mobility motor control), `nucleo_bridge` (general motor control), and `teleop` (rover heartbeat and translation of user commands).
 
 ### 7. Base Station <a name="base"></a>
 The base station is the computer from which the rover is operated. One of the team laptop's typically serves as the base station. Programs running on the base station are found in the `base_station` sub-directory. The most important of these is `gui`, which handles transmission of controller commands and displays relevant information for the operator.
