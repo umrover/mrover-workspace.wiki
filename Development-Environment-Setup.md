@@ -97,6 +97,8 @@ If you don't want to use the Vagrant box, you can configure an Ubuntu 18.04-base
 
 This guide will help you to configure your own Ubuntu 18.04-based system. This could either be a virtual machine hosted by VirtualBox, or a personal computer with an Ubuntu install. If you want to set up a virtual machine or dual-boot your machine, there are plenty of resources available online.
 
+If you are using WSL **make sure your ubuntu version is 18.04**
+
 This guide assumes you have already
 * [Created a fork](#forkrepo)
 * [Cloned the repository](#clonerepo)
