@@ -119,3 +119,8 @@ $ cd ansible
 $ ansible-playbook -K -i "localhost," -c local devbox.yml
 ```
 This will take awhile as `apt` installs all the required packages. Once the playbook finishes successfully, your machine is ready to develop.
+
+Links: \
+[Slides](https://docs.google.com/presentation/d/1-RVp9lApPLUg6U1GVcNgMp2AMrCL2Z9mBoE7nhc2Z3g/edit#slide=id.p) \
+[FAQ Doc](https://docs.google.com/document/d/1CMIKfgnQZ2DZz51SFkP2fM-WW-ptEReKaGABHwAHZl0/edit#heading=h.rsts3h70usun) \
+[Further Jarvis Debugging Doc](https://docs.google.com/document/d/15wf-_J5DmFj0cXg4jj-SvYsYGTthzpAnfxJzLukAwLA/edit) \
