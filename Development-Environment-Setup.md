@@ -22,8 +22,8 @@ A virtual machine is simply a program that emulates an entirely independent comp
 [VirtualBox](https://www.virtualbox.org/) is a tool for hosting virtual machines.
 
 * Download VirtualBox  
-  * [Windows](https://download.virtualbox.org/virtualbox/6.1.4/VirtualBox-6.1.4-136177-Win.exe)  
-  * [Mac](https://download.virtualbox.org/virtualbox/6.1.4/VirtualBox-6.1.4-136177-OSX.dmg)  
+  * [Windows](https://download.virtualbox.org/virtualbox/6.1.26/VirtualBox-6.1.26-145957-Win.exe)  
+  * [Mac](https://download.virtualbox.org/virtualbox/6.1.26/VirtualBox-6.1.26-145957-OSX.dmg)  
 * Install with default settings  
 
 #### 1.2. Install Vagrant <a name="installvagrant"></a>
