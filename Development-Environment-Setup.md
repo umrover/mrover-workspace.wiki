@@ -81,6 +81,8 @@ $ vagrant ssh
 ```
 The contents of the `mrover-workspace` directory are automatically transferred to the virtual machine via `rsync`. **This means that, while you are conceptually on a different computer after running** `vagrant ssh`, **the changes made on your local machine will be present on the virtual machine.** This allows you to edit and develop code on your local machine in a text editor of your choice, rather than messing around with a command line editor like `vim` in the virtual machine. Changes made locally can then be built/executed/tested in the virtual machine.
 
+Try to build a package, type ```./jarvis build base_station/gui``` 
+
 #### 1.7. Close Virtual Machine <a name="closevm"></a>
 To exit the virtual machine, run
 ```sh
