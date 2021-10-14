@@ -13,6 +13,7 @@ Here you can find a general overview of the rover's software architecture and a 
 10. [Common](#common)
 11. [Scripts](#scripts)
 12. [Simulators](#sim)
+13. [Jetson/Nav](#nav)
 
 ### 1. Introduction <a name="intro"></a>
 All custom software for the rover is contained in the `mrover-workspace` tree. Programs are organized into functional clusters, with each cluster having its own sub-directory (e.g., programs that run on the Jetson can be found in `onboard` and those running on the base station in `base_station`). Individual programs are contained in sub-directories within their functional cluster (e.g., the program controlling the drive motors is in `onboard/odrive_bridge` and the autonomous path planning program is in `onboard/nav`). 
@@ -66,3 +67,6 @@ The `scripts` sub-directory contains scripts for things such as radio configurat
 
 ### 12. Simulators <a name="sim"></a>
 A great deal of testing done by the Autonomous Navigation subteam happens in a simulator. This enables quick, idealized testing of path-planning algorithms without having to worry about the logistical challenges and complicating factors that come with setting up and running the actual rover. The team's simulator for testing the navigation state machine is found in `simulators/nav`.
+
+### 13. Jetson/Nav <a name="intro"></a>
+The jetson/nav folder contains the nav codebase including driving logic for the autonomous traversal task. Read more about the nav codebase here. [Nav README](https://github.com/umrover/mrover-workspace/blob/main/jetson/nav/README.md)
