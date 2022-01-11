@@ -17,9 +17,6 @@ Cameron Tressler (<catress@umich.edu>)
 **Autonomy Sub-Branch Lead** \
 Matt Martin (<mgmii@umich.edu>)
 
-**Localization Subteam Lead** \
-Suchir Gupta (<suchirg@umich.edu>)
-
 **Navigation Subteam Lead**  
 Zachary Goldston (<zwgold@umich.edu>)
 
