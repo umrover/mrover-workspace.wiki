@@ -9,7 +9,7 @@ Carmen Giger (<cgiger@umich.edu>)
 
 
 **Embedded Software Subteam Lead**  \
-Nathan Richards (<nricha@umich.edu>)
+Guthrie Tabios (<tabiosg@umich.edu>)
 
 **Teleoperations Subteam Lead**   
 Cameron Tressler (<catress@umich.edu>)
